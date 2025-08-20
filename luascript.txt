@@ -1,0 +1,41 @@
+-- LocalScript inside StarterPlayerScripts or StarterGui
+
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+-- Create ScreenGui
+local screenGui = Instance.new("ScreenGui")
+screenGui.IgnoreGuiInset = true  -- covers the top bar (including leave button)
+screenGui.ResetOnSpawn = false
+screenGui.Parent = playerGui
+
+-- Fullscreen black Frame
+local coverFrame = Instance.new("Frame")
+coverFrame.Size = UDim2.new(1, 0, 1, 0)
+coverFrame.Position = UDim2.new(0, 0, 0, 0)
+coverFrame.BackgroundColor3 = Color3.fromRGB(0, 0, 0) -- black background
+coverFrame.BorderSizePixel = 0
+coverFrame.Parent = screenGui
+
+-- Big Title Text
+local titleText = Instance.new("TextLabel")
+titleText.Size = UDim2.new(1, 0, 1, 0)
+titleText.BackgroundTransparency = 1
+titleText.Text = "Dark Script Spawner"
+titleText.TextColor3 = Color3.fromRGB(255, 255, 255) -- white text
+titleText.TextScaled = true
+titleText.Font = Enum.Font.SourceSansBold
+titleText.Parent = coverFrame
+
+-- Show screen for 180 seconds
+task.wait(180)
+
+-- Fade out effect
+for i = 1, 30 do
+	coverFrame.BackgroundTransparency = i/30
+	titleText.TextTransparency = i/30
+	task.wait(0.05)
+end
+
+coverFrame:Destroy()
